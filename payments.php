@@ -174,7 +174,7 @@ if ($useNormalizedSchema) {
                 throw new Exception('Order tidak ada');
             }
             if (($order['status'] ?? '') !== 'served') {
-                throw new Exception('Belum bisa bayar');
+                throw new Exception('sudah dibayar');
             }
 
             $checkPaid = $db->prepare("SELECT id FROM payments WHERE order_id=?");
@@ -271,7 +271,7 @@ if (!$payments) {
 <div class="success">Payment successful!</div>
 <?php endif; ?>
 
-<div class="container">
+<div class="container" style="grid-template-columns: 1fr;">
     <?php if ($preorder): ?>
     <div class="card payment-card">
         <h3>Order #<?= $preorder['id'] ?> - Table <?= htmlspecialchars($preorder['table_number']) ?></h3>
