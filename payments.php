@@ -1,5 +1,6 @@
 <?php
 require 'config.php';
+requireStaff();
 
 $error = null;
 $action = $_POST['action'] ?? '';

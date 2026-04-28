@@ -1,6 +1,18 @@
-<?php require 'config.php'; 
+
+<?php
+require 'config.php';
 requireLogin();
+ 
+$user = currentUser();
+ 
+if ($user['role'] === 'admin') {
+    header('Location: admin.php');
+    exit;
+}
+ 
+// Staff continues to the normal dashboard below
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>

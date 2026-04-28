@@ -1,5 +1,6 @@
 <?php
 require 'config.php';
+requireStaff();
 $action = $_POST['action'] ?? '';
 
 $hasCategories = false;

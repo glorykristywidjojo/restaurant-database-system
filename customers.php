@@ -1,5 +1,6 @@
 <?php
 require 'config.php';
+requireStaff();
 
 if (($_POST['action'] ?? '') == 'add') {
     $stmt = $db->prepare("INSERT INTO customers (name, phone) VALUES (?,?)");
