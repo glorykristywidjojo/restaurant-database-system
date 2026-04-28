@@ -1,4 +1,6 @@
-<?php require 'config.php'; ?>
+<?php require 'config.php'; 
+requireLogin();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,6 +18,7 @@
         <a href="orders.php">Orders</a>
         <a href="payments.php">Payments</a>
         <a href="customers.php">Customers</a>
+        <a href="logout.php">Logout (<?= htmlspecialchars(currentUser()['name']) ?>)</a>
     </div>
 <?php
 $hasOrderStatuses = false;
